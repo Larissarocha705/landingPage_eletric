@@ -1,12 +1,17 @@
-// Envio do formulário para o backend Node.js
-document.getElementById('contactForm').addEventListener('submit', async function (e) {
+// ============================================================
+// Número que vai RECEBER as mensagens no WhatsApp
+// Formato: 55 (Brasil) + DDD + número, sem espaços ou símbolos
+// ============================================================
+const WHATSAPP_NUMERO = '5532987151772';
+
+document.getElementById('contactForm').addEventListener('submit', function (e) {
     e.preventDefault();
 
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const phone = document.getElementById('phone').value.trim();
+    const name        = document.getElementById('name').value.trim();
+    const email       = document.getElementById('email').value.trim();
+    const phone       = document.getElementById('phone').value.trim();
     const serviceType = document.getElementById('service-type').value;
-    const message = document.getElementById('message').value.trim();
+    const message     = document.getElementById('message').value.trim();
 
     if (!name || !email || !phone || !serviceType || !message) {
         alert('Por favor, preencha todos os campos obrigatórios.');
@@ -16,36 +21,33 @@ document.getElementById('contactForm').addEventListener('submit', async function
     // Coleta checkboxes marcados
     const checkboxes = document.querySelectorAll('input[name="services"]:checked');
     const services = Array.from(checkboxes).map(cb => cb.value);
+    const servicosTexto = services.length > 0 ? services.join(', ') : 'Nenhum selecionado';
 
-    const btn = document.querySelector('.submit-btn');
-    btn.textContent = 'Enviando...';
-    btn.disabled = true;
+    // Monta a mensagem formatada para o WhatsApp
+    const mensagem = `
+🔌 *Nova Solicitação de Orçamento - Tesla Electric*
 
-    try {
-        const response = await fetch('http://localhost:3000/api/contato', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, phone, 'service-type': serviceType, services, message })
-        });
+👤 *Nome:* ${name}
+📧 *E-mail:* ${email}
+📱 *Telefone:* ${phone}
+⚡ *Tipo de Serviço:* ${serviceType}
+🔧 *Serviços de Interesse:* ${servicosTexto}
 
-        const data = await response.json();
+💬 *Mensagem:*
+${message}
+    `.trim();
 
-        if (data.success) {
-            alert('✅ Solicitação enviada com sucesso! Entraremos em contato em até 24 horas.');
-            document.getElementById('contactForm').reset();
-        } else {
-            alert('❌ Erro: ' + data.message);
-        }
-    } catch (error) {
-        console.error('Erro na requisição:', error);
-        alert('❌ Não foi possível conectar ao servidor. Verifique se o servidor está rodando.');
-    } finally {
-        btn.textContent = 'Enviar Solicitação';
-        btn.disabled = false;
-    }
+    // Abre o WhatsApp com a mensagem já preenchida
+    const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+    window.open(url, '_blank');
+
+    // Limpa o formulário
+    document.getElementById('contactForm').reset();
 });
 
+// ============================================================
 // Smooth scrolling
+// ============================================================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
