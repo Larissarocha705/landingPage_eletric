@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós - Tesla Electric</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="./img/favicon.png" type="image/x-icon">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700;800&display=swap');
+
+        :root {
+            --black: #000000;
+            --yellow: #e3b341;
+            --yellow2: #f7c948;
+            --gray-light: #f5f5f5;
+            --gray-dark: #333333;
+            --gray-mid: #777777;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: #000;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #222;
+        }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .header-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; font-family: 'Bruno Ace SC', sans-serif; }
+        .logo img { width: 44px; height: 44px; }
+        .logo-text { display: flex; flex-direction: column; margin-left: 12px; }
+        .logo-main { font-size: 28px; font-weight: 700; letter-spacing: 2px; color: #fff; display: flex; align-items: center; gap: 10px; }
+        .logo-subtitle { font-size: 12px; font-weight: 300; letter-spacing: 4px; margin-left: 54px; color: var(--yellow); }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a { color: #ccc; text-decoration: none; font-weight: 500; font-size: 15px; transition: color 0.3s; }
+        nav ul li a:hover, nav ul li a.active { color: var(--yellow); }
+
+        /* ── HERO ── */
+        .hero-sobre {
+            position: relative;
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(120deg, #000 60%, #1a1200 100%);
+            overflow: hidden;
+            padding: 80px 0;
+        }
+        .hero-sobre::before {
+            content: '';
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 520px; height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(227,179,65,0.13) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-sobre .container { position: relative; z-index: 1; }
+        .tag-label {
+            display: inline-block;
+            background: var(--yellow);
+            color: #000;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            padding: 5px 16px;
+            border-radius: 2px;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+        }
+        .hero-sobre h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(38px, 6vw, 72px);
+            font-weight: 800;
+            line-height: 1.05;
+            color: #fff;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+        }
+        .hero-sobre h1 span { color: var(--yellow); }
+        .hero-sobre p {
+            font-size: 18px;
+            color: #aaa;
+            max-width: 620px;
+            line-height: 1.7;
+        }
+        .bolt-bg {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 280px;
+            color: rgba(227,179,65,0.04);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── SECTION TITLE ── */
+        .section-label {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--yellow);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .section-title-text {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        .section-title-text::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -8px;
+            width: 60px; height: 4px;
+            background: var(--yellow);
+            border-radius: 2px;
+        }
+
+        /* ── MISSÃO / VALORES ── */
+        .section-missao {
+            padding: 90px 0;
+            background: #0d0d0d;
+        }
+        .missao-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 50px;
+        }
+        .missao-text p {
+            color: #bbb;
+            font-size: 16px;
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+        .missao-text p strong { color: var(--yellow); }
+        .valores-list { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+        .valores-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: #141414;
+            border: 1px solid #222;
+            border-left: 4px solid var(--yellow);
+            border-radius: 4px;
+            padding: 18px 20px;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .valores-list li:hover { background: #1a1a1a; transform: translateX(6px); }
+        .valores-list li i { color: var(--yellow); font-size: 20px; margin-top: 2px; flex-shrink: 0; }
+        .valores-list li div h4 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+        .valores-list li div p { font-size: 13px; color: #888; line-height: 1.5; }
+
+        /* ── EQUIPE ── */
+        .section-equipe {
+            padding: 90px 0;
+            background: #000;
+        }
+        .equipe-intro {
+            color: #aaa;
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 680px;
+            margin-top: 28px;
+        }
+        .equipe-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .equipe-card {
+            background: #0d0d0d;
+            border: 1px solid #1e1e1e;
+            border-radius: 8px;
+            padding: 36px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .equipe-card:hover { border-color: var(--yellow); transform: translateY(-8px); }
+        .equipe-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--yellow), var(--yellow2));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .equipe-card:hover::before { opacity: 1; }
+        .card-icon {
+            width: 72px; height: 72px;
+            background: #000;
+            border: 2px solid #333;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--yellow);
+            transition: border-color 0.3s;
+        }
+        .equipe-card:hover .card-icon { border-color: var(--yellow); }
+        .equipe-card h3 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+        .equipe-card .cargo {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--yellow);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .equipe-card p { font-size: 14px; color: #888; line-height: 1.65; }
+        .badge {
+            display: inline-block;
+            background: rgba(227,179,65,0.12);
+            color: var(--yellow);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-top: 14px;
+            border: 1px solid rgba(227,179,65,0.3);
+        }
+
+        /* ── NÚMEROS ── */
+        .section-numeros {
+            padding: 70px 0;
+            background: var(--yellow);
+        }
+        .numeros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        .numero-item h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            color: #000;
+            line-height: 1;
+        }
+        .numero-item p { font-size: 14px; font-weight: 600; color: #333; letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; }
+
+        /* ── CTA ── */
+        .section-cta {
+            padding: 90px 0;
+            background: #000;
+            text-align: center;
+        }
+        .section-cta h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .section-cta h2 span { color: var(--yellow); }
+        .section-cta p { color: #888; font-size: 16px; margin-bottom: 36px; }
+        .cta-button {
+            display: inline-block;
+            background: var(--yellow);
+            color: #000;
+            padding: 15px 44px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: 2px solid var(--yellow);
+        }
+        .cta-button:hover { background: transparent; color: var(--yellow); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #000;
+            border-top: 1px solid #1a1a1a;
+            padding: 30px 0;
+            text-align: center;
+        }
+        footer p { color: #555; font-size: 13px; }
+
+        /* ── ANIMAÇÕES ── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 16px; }
+            nav ul { gap: 16px; flex-wrap: wrap; justify-content: center; }
+            .missao-grid { grid-template-columns: 1fr; gap: 40px; }
+            .bolt-bg { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="./img/favicon.png" alt="Tesla Electric" width="44" height="44">
+                <div class="logo-text">
+                    <div class="logo-main">TESLA</div>
+                    <div class="logo-subtitle">ELECTRIC</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="index.html#services">Serviços</a></li>
+                    <li><a href="sobre.html" class="active">Sobre Nós</a></li>
+                    <li><a href="index.html#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-sobre">
+        <i class="fas fa-bolt bolt-bg"></i>
+        <div class="container">
+            <div class="tag-label">Sobre a empresa</div>
+            <h1>Quem somos<br><span>Tesla Electric</span></h1>
+            <p>Uma empresa formada por profissionais qualificados, comprometida com segurança, excelência técnica e a satisfação total dos nossos clientes.</p>
+        </div>
+    </section>
+
+    <!-- Missão e Valores -->
+    <section class="section-missao">
+        <div class="container">
+            <div class="section-label">Nossa essência</div>
+            <h2 class="section-title-text">Missão &amp; Valores</h2>
+
+            <div class="missao-grid">
+                <div class="missao-text fade-up">
+                    <p>A <strong>Tesla Electric</strong> nasceu da vontade de oferecer serviços elétricos com o mais alto nível de qualidade técnica e responsabilidade profissional. Atendemos residências, indústrias e projetos comerciais com o mesmo cuidado e rigor.</p>
+                    <p>Nossa equipe é formada por <strong>técnicos certificados e profissionais em formação em Engenharia Elétrica</strong>, garantindo que cada projeto seja executado com conhecimento atualizado, normas técnicas e total segurança.</p>
+                    <p>Acreditamos que <strong>confiança se constrói na prática</strong> — no prazo cumprido, no serviço bem feito e no cliente atendido com transparência.</p>
+                </div>
+
+                <ul class="valores-list fade-up">
+                    <li>
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Segurança em primeiro lugar</h4>
+                            <p>Todos os serviços seguem rigorosamente as normas da ABNT e NR-10.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-certificate"></i>
+                        <div>
+                            <h4>Qualidade técnica comprovada</h4>
+                            <p>Profissionais com formação técnica e acadêmica reconhecida.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-handshake"></i>
+                        <div>
+                            <h4>Transparência e confiança</h4>
+                            <p>Orçamentos claros, prazos cumpridos e comunicação honesta.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <h4>Eficiência e inovação</h4>
+                            <p>Soluções modernas para reduzir custos e aumentar a eficiência energética.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipe -->
+    <section class="section-equipe">
+        <div class="container">
+            <div class="section-label">Nossa equipe</div>
+            <h2 class="section-title-text">Profissionais Qualificados</h2>
+            <p class="equipe-intro">
+                Contamos com uma equipe de especialistas com formação técnica em Eletrotécnica e Mecatrônica, além de profissionais em formação em Engenharia Elétrica — reunindo conhecimento prático e acadêmico para entregar soluções de excelência.
+            </p>
+
+            <div class="equipe-cards">
+                <div class="equipe-card fade-up">
+                    <div class="card-icon"><i class="fas fa-user-cog"></i></div>
+                    <h3>Técnico em Eletrotécnica</h3>
+                    <div class="cargo">Instalações &amp; Manutenção</div>
+                    <p>Formação técnica completa em eletrotécnica, com experiência em instalações industriais, residenciais e montagem de quadros elétricos.</p>
+                    <span class="badge"><i class="fas fa-check-circle"></i> Certificado</span>
+                </div>
+
+                <div class="equipe-card fade-up">
+                    <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Técnico em Mecatrônica</h3>
+                    <div class="cargo">Automação &amp; Controle</div>
+                    <p>Especialista em automação industrial, sistemas de controle e integração de equipamentos elétricos e eletrônicos.</p>
+                    <span class="badge"><i class="fas fa-check-circle"></i> Certificado</span>
+                </div>
+
+                <div class="equipe-card fade-up">
+                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Eng. Elétrica (em formação)</h3>
+                    <div class="cargo">Projetos &amp; Engenharia</div>
+                    <p>Profissional em formação em Engenharia Elétrica, trazendo conhecimento técnico atualizado e visão de projetos de médio e grande porte.</p>
+                    <span class="badge"><i class="fas fa-university"></i> Em formação</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Números -->
+    <section class="section-numeros">
+        <div class="container">
+            <div class="numeros-grid">
+                <div class="numero-item fade-up">
+                    <h2>100%</h2>
+                    <p>Clientes Satisfeitos</p>
+                </div>
+                <div class="numero-item fade-up">
+                    <h2>NR-10</h2>
+                    <p>Normas seguidas</p>
+                </div>
+                <div class="numero-item fade-up">
+                    <h2>24h</h2>
+                    <p>Resposta garantida</p>
+                </div>
+                <div class="numero-item fade-up">
+                    <h2>3+</h2>
+                    <p>Áreas de atuação</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-cta">
+        <div class="container">
+            <h2>Pronto para <span>começar?</span></h2>
+            <p>Solicite um orçamento gratuito e sem compromisso. Respondemos em até 24 horas.</p>
+            <a href="index.html#contact" class="cta-button">Solicitar Orçamento</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Tesla Electric. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animação de entrada dos elementos
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, 100 * i);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Contador animado nos números
+        function animateCounter(el, target, suffix = '') {
+            let start = 0;
+            const duration = 1500;
+            const step = Math.ceil(target / (duration / 16));
+            const timer = setInterval(() => {
+                start += step;
+                if (start >= target) {
+                    el.textContent = target + suffix;
+                    clearInterval(timer);
+                } else {
+                    el.textContent = start + suffix;
+                }
+            }, 16);
+        }
+
+        // Observa a seção de números para disparar o contador
+        const numerosSection = document.querySelector('.section-numeros');
+        const numerosObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                numerosObserver.disconnect();
+                // Apenas o "3+" usa contador simples
+                const h2s = document.querySelectorAll('.numero-item h2');
+                // animar o último (3+)
+                const last = h2s[h2s.length - 1];
+                animateCounter(last, 3, '+');
+            }
+        }, { threshold: 0.4 });
+        numerosObserver.observe(numerosSection);
+    </script>
+</body>
+</html>
